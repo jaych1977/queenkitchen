@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: queenkitchen
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: queenkitchen
+      JWT_SECRET: your-secret-key-change-in-production
+      STRIPE_SECRET_KEY: sk_test_your_stripe_key_here
+    depends_on:
+      - postgres
+    volumes:
+      - ./backend/src:/app/src
+
+volumes:
+  postgres_data:

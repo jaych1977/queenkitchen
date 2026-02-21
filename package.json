@@ -1,0 +1,19 @@
+{
+  "name": "queen-kitchen",
+  "version": "1.0.0",
+  "description": "Cloud kitchen platform - web and mobile",
+  "private": true,
+  "scripts": {
+    "install-all": "npm install && cd backend && npm install && cd ../web && npm install && cd ../mobile && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:web": "cd web && npm start",
+    "dev:mobile": "cd mobile && npm start",
+    "build:backend": "cd backend && npm run build",
+    "build:web": "cd web && npm run build",
+    "lint:backend": "cd backend && npm run lint"
+  },
+  "devDependencies": {},
+  "keywords": ["cloud-kitchen", "food-delivery", "react", "react-native", "node.js"],
+  "author": "",
+  "license": "ISC"
+}
